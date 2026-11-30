@@ -1,0 +1,1237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saad Imran — Creative Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:ital,wght@0,500;1,500&display=swap');
+
+:root {
+  --bg:#111110;
+  --cream:#f0eddf;
+  --muted:#aaa69a;
+  --line:#393732;
+  --red:#ff5148;
+  --lime:#c8ef75;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+a {color:inherit;text-decoration:none}
+button {font:inherit}
+
+.topbar {
+  height:92px;
+  border-bottom:1px solid var(--line);
+  display:grid;
+  grid-template-columns:110px 1fr 1.5fr 1fr 170px;
+  position:relative;
+  z-index:10;
+  background:var(--bg);
+}
+
+.nav {
+  display:flex;
+  flex-direction:column;
+  border-right:1px solid var(--line);
+}
+.nav a {
+  font:10px 'DM Mono';
+  letter-spacing:1.5px;
+  padding:14px 18px;
+  flex:1;
+  display:flex;
+  align-items:center;
+}
+.nav a+a {border-top:1px solid var(--line)}
+
+.logo {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-right:1px solid var(--line);
+  font-size:40px;
+  font-weight:800;
+  letter-spacing:-2px;
+}
+.logo span {color:var(--red)}
+
+.top-note {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border-right:1px solid var(--line);
+  font:italic 17px 'Playfair Display';
+}
+
+.social {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  border-right:1px solid var(--line);
+  font:10px 'DM Mono';
+}
+
+.cta {
+  margin:7px;
+  background:var(--red);
+  border-radius:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font:17px 'Playfair Display';
+  transition:.3s;
+}
+.cta:hover {background:var(--lime);color:#111}
+
+/* HERO */
+
+.hero {
+  height:min(850px,calc(100vh - 92px));
+  min-height:650px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse at 50% 53%,#292824,#191817 48%,#111110);
+}
+
+.hero-copy {
+  position:absolute;
+  z-index:4;
+  top:35px;
+  left:0;
+  width:100%;
+  text-align:center;
+  pointer-events:none;
+}
+
+.kicker,.micro {
+  font:10px 'DM Mono';
+  letter-spacing:3px;
+  color:var(--muted);
+}
+
+h1 {
+  font:clamp(48px,7vw,88px) 'Playfair Display';
+  letter-spacing:-4px;
+  margin:12px 0;
+}
+h1 em,.section-title em {
+  color:var(--lime);
+}
+
+.hero-copy p {
+  font:10px 'DM Mono';
+  letter-spacing:2px;
+  color:var(--muted);
+}
+
+#globe {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  z-index:2;
+  cursor:grab;
+  touch-action:none;
+}
+#globe:active {cursor:grabbing}
+
+.hero-left,.hero-right {
+  position:absolute;
+  z-index:4;
+  top:35%;
+  font:10px/2 'DM Mono';
+  color:#77746c;
+  pointer-events:none;
+}
+.hero-left {left:2%}
+.hero-right {right:2%;text-align:right}
+
+.hero-hint {
+  position:absolute;
+  z-index:4;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%);
+  white-space:nowrap;
+  font:10px 'DM Mono';
+  letter-spacing:1.5px;
+  color:var(--muted);
+}
+
+.hero-count {
+  position:absolute;
+  z-index:4;
+  right:24px;
+  bottom:22px;
+  font:10px 'DM Mono';
+  color:var(--muted);
+}
+
+.scroll-mark {
+  position:absolute;
+  z-index:4;
+  left:24px;
+  bottom:22px;
+  font:10px 'DM Mono';
+  color:var(--muted);
+}
+
+/* SECTIONS */
+
+.section {
+  padding:110px 8%;
+}
+
+.about {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8%;
+  border-bottom:1px solid var(--line);
+}
+
+.section-title {
+  font:clamp(40px,5vw,70px) 'Playfair Display';
+  letter-spacing:-2px;
+  line-height:1.08;
+  font-weight:500;
+}
+
+.about-copy p {
+  max-width:580px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+  margin-bottom:20px;
+}
+
+.about-copy .intro {
+  font-size:18px;
+  color:var(--cream);
+  line-height:1.7;
+}
+
+.pills {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:28px;
+}
+
+.pill {
+  border:1px solid var(--line);
+  padding:10px 14px;
+  border-radius:30px;
+  font:10px 'DM Mono';
+  color:var(--muted);
+}
+
+/* WORK */
+
+.work {padding-top:90px}
+
+.section-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  padding-bottom:22px;
+  margin-bottom:30px;
+}
+
+.section-head .micro {padding-bottom:8px}
+
+.work-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:34px 22px;
+}
+
+.work-card {display:block;min-width:0}
+
+.work-image {
+  height:clamp(220px,31vw,420px);
+  overflow:hidden;
+  background:#24231f;
+  position:relative;
+}
+
+.work-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .7s;
+}
+
+.work-card:hover .work-image img {
+  transform:scale(1.06);
+}
+
+.work-image:after {
+  content:'VIEW PROJECT ↗';
+  position:absolute;
+  right:16px;
+  bottom:16px;
+  background:var(--lime);
+  color:#111;
+  padding:11px 14px;
+  font:10px 'DM Mono';
+  opacity:0;
+  transition:.3s;
+}
+
+.work-card:hover .work-image:after {opacity:1}
+
+.work-meta {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.work-meta strong {
+  font:25px 'Playfair Display';
+  font-weight:500;
+}
+
+.work-meta span {
+  font:10px 'DM Mono';
+  color:var(--muted);
+}
+
+/* SKILLS */
+
+.skills {
+  background:#191815;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.skills-layout {
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:8%;
+}
+
+.skill-list {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 24px;
+}
+
+.skill {
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+}
+
+.skill span {
+  font:10px 'DM Mono';
+  color:var(--muted);
+}
+
+/* CONTACT */
+
+.contact {
+  padding:110px 8%;
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:30px;
+}
+
+.contact .section-title {
+  font-size:clamp(42px,6vw,82px);
+}
+
+.contact-link {
+  display:inline-flex;
+  align-items:center;
+  gap:20px;
+  background:var(--red);
+  padding:20px 28px;
+  border-radius:4px;
+  font:18px 'Playfair Display';
+  transition:.3s;
+  white-space:nowrap;
+}
+
+.contact-link:hover {
+  background:var(--lime);
+  color:#111;
+  transform:translateY(-4px);
+}
+
+footer {
+  border-top:1px solid var(--line);
+  padding:24px 8%;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  font:10px 'DM Mono';
+  color:#77746c;
+}
+
+/* PROJECT POPUP */
+
+.modal {
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#080808ed;
+  backdrop-filter:blur(12px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal.show {display:flex}
+
+.modal-box {
+  width:min(760px,100%);
+  background:#201f1b;
+  border:1px solid #555147;
+  padding:20px;
+  position:relative;
+  animation:pop .3s ease;
+}
+
+@keyframes pop {
+  from {opacity:0;transform:scale(.94)}
+  to {opacity:1;transform:scale(1)}
+}
+
+.modal-box img {
+  width:100%;
+  height:min(42vh,340px);
+  object-fit:cover;
+}
+
+.modal-box h2 {
+  font:42px 'Playfair Display';
+  margin:20px 0 8px;
+}
+
+.modal-box p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
+
+.modal-tag {
+  font:10px 'DM Mono';
+  color:var(--lime);
+  letter-spacing:2px;
+}
+
+.close {
+  position:absolute;
+  right:28px;
+  top:28px;
+  border:0;
+  background:var(--red);
+  color:white;
+  padding:10px 13px;
+  cursor:pointer;
+  z-index:2;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .8s,transform .8s;
+}
+.reveal.visible {
+  opacity:1;
+  transform:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .topbar {
+    height:78px;
+    grid-template-columns:78px 1fr 1.2fr 125px;
+  }
+  .social {display:none}
+  .hero {height:760px}
+  .hero-left,.hero-right {display:none}
+  .about,.skills-layout {
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+  .section {padding:85px 7%}
+}
+
+@media(max-width:560px) {
+  .topbar {
+    height:105px;
+    grid-template-columns:1fr 112px;
+    grid-template-rows:52px 53px;
+  }
+  .nav {
+    grid-column:1;
+    grid-row:1;
+    flex-direction:row;
+  }
+  .nav a {padding:12px;font-size:9px}
+  .nav a+a {
+    border-top:0;
+    border-left:1px solid var(--line);
+  }
+  .logo {
+    grid-column:1;
+    grid-row:2;
+    border:0;
+    font-size:29px;
+  }
+  .top-note {display:none}
+  .cta {
+    grid-column:2;
+    grid-row:1/3;
+    font-size:14px;
+  }
+  .hero {height:690px;min-height:690px}
+  h1 {font-size:48px}
+  .hero-hint {font-size:8px}
+  .work-grid {grid-template-columns:1fr}
+  .work-image {height:270px}
+  .section {padding:75px 6%}
+  .section-head {
+    align-items:start;
+    gap:15px;
+    flex-direction:column;
+  }
+  .contact {
+    padding:80px 6%;
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .contact-link {padding:17px 22px}
+  footer {padding:22px 6%;flex-wrap:wrap}
+  .skill-list {grid-template-columns:1fr}
+  .modal-box h2 {font-size:32px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <nav class="nav">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+  </nav>
+
+  <a class="logo" href="#home">SAAD<span>.</span></a>
+
+  <div class="top-note">
+    Designing ideas into experiences.
+  </div>
+
+  <div class="social">
+    <a href="#work">WORK</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+
+  <a class="cta" href="#contact">Let's Connect ↗</a>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <div class="hero-copy">
+    <div class="kicker">
+      DESIGN · CODE · CREATIVE EXPERIMENTS
+    </div>
+
+    <h1>Ideas in <em>motion.</em></h1>
+
+    <p>MY DIGITAL WORLD — EXPLORE IN 360°</p>
+  </div>
+
+  <div class="hero-left">
+    SAAD IMRAN<br>
+    INTERACTIVE PORTFOLIO<br>
+    360° PROJECT WORLD
+  </div>
+
+  <div class="hero-right">
+    SELECTED PROJECTS<br>
+    DESIGN & DEVELOPMENT<br>
+    2026 / ONLINE
+  </div>
+
+  <canvas id="globe"></canvas>
+
+  <div class="scroll-mark">SCROLL TO EXPLORE ↓</div>
+
+  <div class="hero-hint">
+    ↔ DRAG TO ROTATE · CLICK A PROJECT TO EXPLORE
+  </div>
+
+  <div class="hero-count">360° / MY WORLD</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about reveal" id="about">
+
+  <h2 class="section-title">
+    A little about<br>
+    <em>what I do.</em>
+  </h2>
+
+  <div class="about-copy">
+
+    <p class="intro">
+      Hello, I'm Saad — a creative web enthusiast
+      who enjoys turning ideas into engaging digital experiences.
+    </p>
+
+    <p>
+      I explore the meeting point of design, technology
+      and storytelling. I like building websites that do
+      more than display information: they should feel
+      memorable, intuitive and alive.
+    </p>
+
+    <p>
+      From interactive 3D experiments to visual website
+      concepts, each project is a chance to learn,
+      experiment and make something better.
+    </p>
+
+    <div class="pills">
+      <span class="pill">WEB DESIGN</span>
+      <span class="pill">FRONT-END DEVELOPMENT</span>
+      <span class="pill">UI / UX</span>
+      <span class="pill">CREATIVE CODING</span>
+      <span class="pill">3D INTERACTION</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="section work reveal" id="work">
+
+  <div class="section-head">
+    <h2 class="section-title">Selected <em>work.</em></h2>
+    <span class="micro">01 — 04 / PERSONAL PROJECTS</span>
+  </div>
+
+  <div class="work-grid">
+
+    <a class="work-card" href="#" data-project="0">
+      <div class="work-image">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1100&q=85" alt="Thrift fashion">
+      </div>
+      <div class="work-meta">
+        <strong>Relics</strong>
+        <span>THRIFT STORE · E-COMMERCE</span>
+      </div>
+    </a>
+
+    <a class="work-card" href="#" data-project="1">
+      <div class="work-image">
+        <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1100&q=85" alt="University campus">
+      </div>
+      <div class="work-meta">
+        <strong>Campus Reimagined</strong>
+        <span>UNIVERSITY · WEB DESIGN</span>
+      </div>
+    </a>
+
+    <a class="work-card" href="#" data-project="2">
+      <div class="work-image">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1100&q=85" alt="Nature">
+      </div>
+      <div class="work-meta">
+        <strong>Earth / Reboot</strong>
+        <span>ENVIRONMENT · AWARENESS</span>
+      </div>
+    </a>
+
+    <a class="work-card" href="#" data-project="3">
+      <div class="work-image">
+        <img src="https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=1100&q=85" alt="Digital globe">
+      </div>
+      <div class="work-meta">
+        <strong>Orbit Portfolio</strong>
+        <span>3D · INTERACTIVE WEB</span>
+      </div>
+    </a>
+
+  </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section class="section skills reveal">
+
+  <div class="skills-layout">
+
+    <h2 class="section-title">
+      Tools of<br>
+      <em>the trade.</em>
+    </h2>
+
+    <div class="skill-list">
+
+      <div class="skill">HTML & CSS <span>01</span></div>
+      <div class="skill">JavaScript <span>02</span></div>
+      <div class="skill">Responsive Design <span>03</span></div>
+      <div class="skill">UI / UX Thinking <span>04</span></div>
+      <div class="skill">Three.js / 3D Web <span>05</span></div>
+      <div class="skill">Creative Direction <span>06</span></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact reveal" id="contact">
+
+  <div>
+    <div class="micro">HAVE A PROJECT IN MIND?</div>
+
+    <h2 class="section-title">
+      Let's make<br>
+      <em>something matter.</em>
+    </h2>
+  </div>
+
+  <!-- CHANGE THIS EMAIL -->
+  <a class="contact-link" href="mailto:your.email@example.com">
+    Get in touch ↗
+  </a>
+
+</section>
+
+</main>
+
+<footer>
+  <span>© 2026 SAAD IMRAN · PERSONAL PORTFOLIO</span>
+  <span>BUILT WITH CURIOSITY</span>
+  <a href="#home">BACK TO TOP ↑</a>
+</footer>
+
+<!-- PROJECT POPUP -->
+
+<div class="modal" id="modal">
+
+  <div class="modal-box">
+
+    <button class="close" id="close">CLOSE ×</button>
+
+    <div class="modal-tag" id="modalTag">PROJECT</div>
+
+    <img id="modalImage" src="" alt="Project preview">
+
+    <h2 id="modalTitle">Project title</h2>
+
+    <p id="modalDescription"></p>
+
+  </div>
+
+</div>
+
+<!-- THREE.JS -->
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
+<script type="module">
+
+import * as THREE from 'three';
+
+/* PROJECT INFORMATION */
+
+const projects = [
+
+  {
+    title:'Relics',
+    tag:'THRIFT STORE · E-COMMERCE',
+    image:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1100&q=85',
+    description:'A fashion-focused thrift store concept with a bold visual identity, floating product-inspired 3D elements, product detail views, size selection and a shopping bag experience.'
+  },
+
+  {
+    title:'Campus Reimagined',
+    tag:'UNIVERSITY · WEB DESIGN',
+    image:'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1100&q=85',
+    description:'A creative university website concept focused on campus life, immersive imagery, interactive navigation, virtual tours and useful student tools.'
+  },
+
+  {
+    title:'Earth / Reboot',
+    tag:'ENVIRONMENT · AWARENESS',
+    image:'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1100&q=85',
+    description:'An environmental awareness website explaining pollution, its impact and practical ways to reduce damage through a clean green visual language.'
+  },
+
+  {
+    title:'Orbit Portfolio',
+    tag:'3D · INTERACTIVE WEB',
+    image:'https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=1100&q=85',
+    description:'An experimental 3D portfolio where selected work lives on a rotating globe. Drag to explore the world and select a project to learn more.'
+  }
+
+];
+
+/* CREATE SCENE */
+
+const canvas = document.querySelector('#globe');
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  42,1,.1,100
+);
+
+camera.position.set(0,0,21);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias:true,
+  alpha:true
+});
+
+renderer.setPixelRatio(
+  Math.min(devicePixelRatio,2)
+);
+
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+/* GLOBE */
+
+const globe = new THREE.Group();
+
+globe.position.y = -.55;
+
+scene.add(globe);
+
+const radius = 7.2;
+
+const sphere = new THREE.Mesh(
+  new THREE.SphereGeometry(radius,80,80),
+  new THREE.MeshPhongMaterial({
+    color:0x242321,
+    shininess:35,
+    specular:0x39352e
+  })
+);
+
+globe.add(sphere);
+
+/* LATITUDE LINES */
+
+const gridMat = new THREE.LineBasicMaterial({
+  color:0x858076,
+  transparent:true,
+  opacity:.42
+});
+
+for(let lat=-75;lat<=75;lat+=15){
+
+  const pts=[];
+  const a=THREE.MathUtils.degToRad(lat);
+
+  for(let i=0;i<=120;i++){
+
+    const lon=i/120*Math.PI*2;
+
+    pts.push(new THREE.Vector3(
+      (radius+.025)*Math.cos(a)*Math.sin(lon),
+      (radius+.025)*Math.sin(a),
+      (radius+.025)*Math.cos(a)*Math.cos(lon)
+    ));
+
+  }
+
+  globe.add(new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(pts),
+    gridMat
+  ));
+
+}
+
+/* LONGITUDE LINES */
+
+for(let lon=0;lon<360;lon+=15){
+
+  const pts=[];
+  const b=THREE.MathUtils.degToRad(lon);
+
+  for(let i=0;i<=100;i++){
+
+    const lat=-Math.PI/2+i/100*Math.PI;
+
+    pts.push(new THREE.Vector3(
+      (radius+.03)*Math.cos(lat)*Math.sin(b),
+      (radius+.03)*Math.sin(lat),
+      (radius+.03)*Math.cos(lat)*Math.cos(b)
+    ));
+
+  }
+
+  globe.add(new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(pts),
+    gridMat
+  ));
+
+}
+
+/* LIGHTING */
+
+scene.add(new THREE.AmbientLight(0xffffff,1.35));
+
+const light = new THREE.PointLight(0xc8ef75,34);
+
+light.position.set(5,7,12);
+
+scene.add(light);
+
+/* ATMOSPHERE */
+
+const atmosphere = new THREE.Mesh(
+  new THREE.SphereGeometry(radius+.35,48,48),
+  new THREE.MeshBasicMaterial({
+    color:0xc8ef75,
+    transparent:true,
+    opacity:.045,
+    side:THREE.BackSide
+  })
+);
+
+globe.add(atmosphere);
+
+/* PROJECT IMAGES ON GLOBE */
+
+const loader = new THREE.TextureLoader();
+
+loader.setCrossOrigin('anonymous');
+
+const cards=[];
+
+const locations=[
+  [-35,0],
+  [5,75],
+  [38,150],
+  [-5,225],
+  [48,300],
+  [-48,55],
+  [15,185],
+  [-25,285]
+];
+
+locations.forEach(([latitude,longitude],i)=>{
+
+  const lat=THREE.MathUtils.degToRad(latitude);
+  const lon=THREE.MathUtils.degToRad(longitude);
+
+  const normal=new THREE.Vector3(
+    Math.cos(lat)*Math.sin(lon),
+    Math.sin(lat),
+    Math.cos(lat)*Math.cos(lon)
+  );
+
+  const card=new THREE.Mesh(
+    new THREE.PlaneGeometry(2.55,1.55),
+    new THREE.MeshBasicMaterial({
+      color:0xaaa69a,
+      side:THREE.DoubleSide
+    })
+  );
+
+  card.position.copy(
+    normal.clone().multiplyScalar(radius+.13)
+  );
+
+  card.quaternion.setFromUnitVectors(
+    new THREE.Vector3(0,0,1),
+    normal
+  );
+
+  const project=projects[i%projects.length];
+
+  card.userData={...project};
+
+  globe.add(card);
+  cards.push(card);
+
+  loader.load(
+    project.image,
+    texture=>{
+      texture.colorSpace=THREE.SRGBColorSpace;
+      card.material.map=texture;
+      card.material.color.set(0xffffff);
+      card.material.needsUpdate=true;
+    }
+  );
+
+  const edge=new THREE.LineSegments(
+    new THREE.EdgesGeometry(card.geometry),
+    new THREE.LineBasicMaterial({
+      color:0xd7d0c2,
+      transparent:true,
+      opacity:.55
+    })
+  );
+
+  edge.position.copy(card.position).add(
+    normal.clone().multiplyScalar(.012)
+  );
+
+  edge.quaternion.copy(card.quaternion);
+
+  globe.add(edge);
+
+});
+
+/* MOUSE ROTATION */
+
+let dragging=false;
+let moved=false;
+let px=0;
+let py=0;
+let velocity=0;
+
+canvas.addEventListener('pointerdown',e=>{
+
+  dragging=true;
+  moved=false;
+
+  px=e.clientX;
+  py=e.clientY;
+
+  canvas.setPointerCapture(e.pointerId);
+
+});
+
+canvas.addEventListener('pointermove',e=>{
+
+  if(!dragging)return;
+
+  const dx=e.clientX-px;
+  const dy=e.clientY-py;
+
+  if(Math.abs(dx)+Math.abs(dy)>3){
+    moved=true;
+  }
+
+  globe.rotation.y+=dx*.006;
+
+  globe.rotation.x=THREE.MathUtils.clamp(
+    globe.rotation.x+dy*.003,
+    -.4,.4
+  );
+
+  velocity=dx*.0003;
+
+  px=e.clientX;
+  py=e.clientY;
+
+});
+
+canvas.addEventListener('pointerup',e=>{
+
+  dragging=false;
+
+  if(!moved){
+    pick(e);
+  }
+
+});
+
+canvas.addEventListener('pointercancel',()=>{
+  dragging=false;
+});
+
+/* CLICK ON PROJECT */
+
+const raycaster=new THREE.Raycaster();
+
+const mouse=new THREE.Vector2();
+
+function pick(e){
+
+  const r=canvas.getBoundingClientRect();
+
+  mouse.set(
+    ((e.clientX-r.left)/r.width)*2-1,
+    -((e.clientY-r.top)/r.height)*2+1
+  );
+
+  raycaster.setFromCamera(mouse,camera);
+
+  const hit=raycaster.intersectObjects(cards)[0];
+
+  if(hit){
+    showProject(hit.object.userData);
+  }
+
+}
+
+/* OPEN PROJECT POPUP */
+
+function showProject(p){
+
+  document.querySelector('#modalTag').textContent=p.tag;
+
+  document.querySelector('#modalTitle').textContent=p.title;
+
+  document.querySelector('#modalDescription').textContent=p.description;
+
+  document.querySelector('#modalImage').src=p.image;
+
+  document.querySelector('#modal').classList.add('show');
+
+}
+
+/* CLOSE POPUP */
+
+function closeModal(){
+
+  document.querySelector('#modal').classList.remove('show');
+
+}
+
+document.querySelector('#close').addEventListener(
+  'click',closeModal
+);
+
+document.querySelector('#modal').addEventListener(
+  'click',e=>{
+    if(e.target.id==='modal'){
+      closeModal();
+    }
+  }
+);
+
+document.addEventListener('keydown',e=>{
+
+  if(e.key==='Escape'){
+    closeModal();
+  }
+
+});
+
+/* CLICK ON PROJECT CARDS */
+
+document.querySelectorAll('[data-project]').forEach(el=>{
+
+  el.addEventListener('click',e=>{
+
+    e.preventDefault();
+
+    showProject(projects[Number(el.dataset.project)]);
+
+  });
+
+});
+
+/* RESPONSIVE RESIZE */
+
+function resize(){
+
+  const w=canvas.clientWidth;
+  const h=canvas.clientHeight;
+
+  if(!w||!h)return;
+
+  camera.aspect=w/h;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(w,h,false);
+
+}
+
+new ResizeObserver(resize).observe(
+  canvas.parentElement
+);
+
+resize();
+
+/* ANIMATION */
+
+function animate(){
+
+  requestAnimationFrame(animate);
+
+  if(!dragging){
+
+    globe.rotation.y+=.0018+velocity;
+
+    velocity*=.96;
+
+  }
+
+  renderer.render(scene,camera);
+
+}
+
+animate();
+
+/* SCROLL ANIMATION */
+
+const observer=new IntersectionObserver(entries=>{
+
+  entries.forEach(entry=>{
+
+    if(entry.isIntersecting){
+
+      entry.target.classList.add('visible');
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
